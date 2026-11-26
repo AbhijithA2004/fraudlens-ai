@@ -55,9 +55,12 @@ mlartifacts/
 *.sqlite3
 *.db
 *.log
+*.tmp
+*.temp
 
 # Editor and OS files
 .idea/
 .vscode/
+.vs/
 .DS_Store
 Thumbs.db
