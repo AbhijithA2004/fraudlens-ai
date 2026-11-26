@@ -1,0 +1,63 @@
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Python environments, caches, and build output
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+build/
+dist/
+
+# Frontend dependencies and output
+node_modules/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Datasets and model artifacts
+/data/**
+!/data/README.md
+/models/**
+!/models/README.md
+*.csv
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.ubj
+
+# Local experiments and runtime state
+mlruns/
+mlartifacts/
+.ipynb_checkpoints/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
