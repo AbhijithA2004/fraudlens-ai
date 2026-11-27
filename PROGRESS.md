@@ -6,6 +6,9 @@
 | --- | --- |
 | 1. Environment and repository | Completed and committed as `7a21a8a`. |
 | 2. Project structure | Completed and committed as `02ecde4`. |
-| 3. Python environment and dependencies | Completed. Prepared the dependency files, import smoke test, and [Windows setup guide](docs/environment.md). Checked Git ignore rules for local artifacts and project files. |
+| 3. Python environment and dependencies | Completed and committed as `c8d8e4a`. Added the dependency files, import smoke test, and [Windows setup guide](docs/environment.md). |
+| 4. Project documentation and architecture | Completed. Expanded the README and documented the [proposed architecture](docs/architecture.md), [ML workflow](docs/ml_workflow.md), [dataset plan](docs/dataset.md), and [development roadmap](docs/roadmap.md). |
 
-Python 3.13.0 and pip 25.1.1 are installed on the Windows host per the developer's environment report. The sandbox could not detect Python or pip. Virtual environment creation and activation, pip upgrade, both dependency installs, `python -m pip check`, and the pytest import test still need to run in Windows CMD.
+Milestone 4 validation covered Markdown structure, internal links, Mermaid flowchart syntax, and credential patterns. The Windows host environment was previously validated with Python 3.13.0, and the environment test passed successfully with 1 pytest test.
+
+The next milestone will acquire the public dataset. The planned ML and application features remain on the [roadmap](docs/roadmap.md).
