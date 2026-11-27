@@ -36,6 +36,10 @@ coverage/
 # Datasets and model artifacts
 /data/**
 !/data/README.md
+!/data/raw/
+!/data/raw/README.md
+!/data/processed/
+!/data/processed/README.md
 /models/**
 !/models/README.md
 *.csv

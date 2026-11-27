@@ -1,15 +1,34 @@
-# Dataset plan
+# Credit card fraud dataset
 
-## Candidate dataset
+## Source and columns
 
-FraudLens plans to use a public credit card fraud dataset for educational machine learning. The candidate is the anonymized ULB/Worldline dataset, published on Kaggle by the ULB Machine Learning Group. It contains labeled card transactions from a two-day period, with an amount, elapsed time, and numerical features anonymized using principal component analysis (PCA). [Credit Card Fraud Detection data card](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+FraudLens uses the public **Credit Card Fraud Detection** dataset for educational machine learning. ULB and Worldline collected the data, and the ULB Machine Learning Group published it on Kaggle. The published file is `creditcard.csv`. [Credit Card Fraud Detection data card](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
 
-Each row represents a transaction. The candidate dataset uses the `Class` column for the label.
+Each row represents a card transaction. The loader expects the following columns.
 
-| Label | Meaning |
+| Column | Meaning |
 | --- | --- |
-| `0` | Legitimate transaction |
-| `1` | Fraudulent transaction |
+| `Time` | Seconds elapsed since the first transaction in the dataset |
+| `V1` through `V28` | Anonymized numerical features produced by principal component analysis (PCA) |
+| `Amount` | Transaction amount |
+| `Class` | Binary target. `0` means legitimate and `1` means fraudulent. |
+
+## Download and check the CSV
+
+The milestone sandbox could not connect to Kaggle. To set up the data locally, follow these steps.
+
+1. Open the [Kaggle dataset page](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) and sign in if prompted.
+2. Choose **Download** and save the dataset ZIP.
+3. Extract `creditcard.csv` directly into the project's `data\raw\` folder. The resulting path should be `data/raw/creditcard.csv`.
+4. Open Windows CMD in the project root and run the following commands.
+
+```cmd
+call .venv\Scripts\activate.bat
+python ml/load_data.py
+python -m ml.validate_data
+```
+
+The loader reports the shape, columns, class counts, missing values, and duplicate rows. The validator flags an empty dataset, missing required columns, invalid or missing labels, and completely empty columns. Partial missingness in feature columns and duplicate rows are reported for review. Both commands read the CSV and print reports.
 
 ## Class imbalance and evaluation
 
@@ -24,6 +43,4 @@ Use both metrics to compare decision thresholds. Report average precision to sum
 
 Use the public anonymized file as provided and respect its license and attribution terms. Keep card numbers, account details, and personally identifying information out of the project. Use synthetic fixtures in tests and share aggregate statistics in documentation.
 
-Keep downloaded archives and original files in `data/raw/` and derived files in `data/processed/`. Git ignores the contents of these directories. Keeping raw data off GitHub avoids copying the dataset into repository history, keeps the repository small, and lets each developer obtain the data under the publisher's terms.
-
-Actual dataset acquisition takes place in the next milestone. At that point, record the source, version, and access terms, then verify the downloaded file against the published schema.
+Keep downloaded archives and original files in `data/raw/` and derived files in `data/processed/`. Git tracks the folder guides and ignores the data files. Keeping raw data off GitHub avoids copying the dataset into repository history, keeps the repository small, and lets each developer obtain the data under the publisher's terms.
